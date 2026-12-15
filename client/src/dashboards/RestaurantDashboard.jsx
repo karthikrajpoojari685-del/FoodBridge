@@ -377,7 +377,7 @@ const RestaurantDashboard = () => {
                   Food Image URL (optional)
                 </label>
                 <input
-                  type="url"
+                  type="text"
                   value={form.image}
                   onChange={(e) => setForm((p) => ({ ...p, image: e.target.value }))}
                   placeholder="https://images.unsplash.com/..."
@@ -479,6 +479,10 @@ const RestaurantDashboard = () => {
                             src={resolveImageUrl(d.image)}
                             alt={d.foodName}
                             className="w-12 h-12 rounded-xl object-cover shrink-0 bg-forest-100"
+                            onError={(e) => {
+                              e.currentTarget.src =
+                                'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80';
+                            }}
                           />
                           <div>
                             <p className="font-bold text-forest-800">{d.foodName}</p>

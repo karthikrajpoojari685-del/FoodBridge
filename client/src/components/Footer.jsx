@@ -30,14 +30,14 @@ const Footer = () => {
               </Link>
             </li>
             <li>
-              <a href="/#how-it-works" className="hover:text-white transition-colors">
+              <Link to="/#how-it-works" className="hover:text-white transition-colors">
                 How It Works
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/#donations" className="hover:text-white transition-colors">
+              <Link to="/#donations" className="hover:text-white transition-colors">
                 Available Donations
-              </a>
+              </Link>
             </li>
             <li>
               <Link to="/foundation" className="hover:text-white transition-colors inline-flex items-center gap-1">

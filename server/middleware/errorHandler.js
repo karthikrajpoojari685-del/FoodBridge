@@ -1,9 +1,14 @@
 const AppError = require('../utils/AppError');
 
 const errorHandler = (err, req, res, _next) => {
-  let statusCode = err.statusCode || 500;
+  let statusCode = err.statusCode || err.status || 500;
   let message = err.message || 'Internal Server Error';
   let details = undefined;
+
+  if (err.type === 'entity.parse.failed') {
+    statusCode = 400;
+    message = 'Invalid JSON payload in request body';
+  }
 
   // Mongoose invalid ObjectId
   if (err.name === 'CastError') {

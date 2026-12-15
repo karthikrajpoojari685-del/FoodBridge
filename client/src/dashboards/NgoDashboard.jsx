@@ -228,10 +228,10 @@ const NgoDashboard = () => {
                     <div className="space-y-1.5">
                       <div className="flex items-center gap-2 flex-wrap">
                         <h3 className="text-lg font-bold text-forest-800">
-                          {del.donation?.foodName}
+                          {del.donation?.foodName || 'Removed Donation'}
                         </h3>
                         <StatusBadge status={del.status} />
-                        <StatusBadge status={del.donation?.foodType} />
+                        {del.donation?.foodType && <StatusBadge status={del.donation.foodType} />}
                       </div>
                       <p className="text-xs text-slate-600">
                         {del.donation?.mealsCount} meals • {del.donation?.quantity} • From{' '}
@@ -441,7 +441,7 @@ const NgoDashboard = () => {
                       {donationHistory.map((item) => (
                         <tr key={item._id}>
                           <td className="px-5 py-4 font-semibold text-forest-800">
-                            {item.donation?.foodName}
+                            {item.donation?.foodName || 'Removed Donation'}
                           </td>
                           <td className="px-5 py-4 text-xs text-slate-600">
                             {item.donation?.restaurant?.organizationName ||

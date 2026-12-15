@@ -35,6 +35,7 @@ const VolunteerDashboard = () => {
   const [selectedNgoId, setSelectedNgoId] = useState('');
   const [distance, setDistance] = useState('5');
   const [submitting, setSubmitting] = useState(false);
+  const [modalError, setModalError] = useState('');
 
   const loadData = async () => {
     try {
@@ -81,6 +82,7 @@ const VolunteerDashboard = () => {
     }
     setDistance('5');
     setError('');
+    setModalError('');
   };
 
   const estimatedComp = (() => {
@@ -93,6 +95,7 @@ const VolunteerDashboard = () => {
     e.preventDefault();
     if (!acceptTarget) return;
     setError('');
+    setModalError('');
     setSuccess('');
 
     try {
@@ -106,7 +109,10 @@ const VolunteerDashboard = () => {
       setActiveTab('deliveries');
       await loadData();
     } catch (err) {
-      setError(extractErrorMessage(err, 'Could not accept this donation.'));
+      setModalError(extractErrorMessage(err, 'Could not accept this donation.'));
+      if (err?.response?.status === 409) {
+        await loadData();
+      }
     } finally {
       setSubmitting(false);
     }
@@ -292,8 +298,9 @@ const VolunteerDashboard = () => {
                         )}
                       </div>
                       <p className="text-xs text-slate-600">
-                        {del.donation?.mealsCount} meals • {del.donation?.quantity} •{' '}
-                        {del.donation?.category}
+                        {del.donation
+                          ? `${del.donation.mealsCount} meals • ${del.donation.quantity} • ${del.donation.category}`
+                          : 'Donation details unavailable'}
                       </p>
 
                       <div className="grid sm:grid-cols-2 gap-3 pt-2 text-xs">
@@ -450,12 +457,17 @@ const VolunteerDashboard = () => {
               </div>
               <button
                 type="button"
-                onClick={() => setAcceptTarget(null)}
+                onClick={() => {
+                  setAcceptTarget(null);
+                  setModalError('');
+                }}
                 className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
+
+            <AlertMessage type="error" message={modalError} onClose={() => setModalError('')} />
 
             {verifiedNgos.length === 0 ? (
               <AlertMessage

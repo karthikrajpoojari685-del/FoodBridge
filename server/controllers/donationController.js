@@ -120,7 +120,8 @@ const getDonations = asyncHandler(async (req, res) => {
   }
 
   if (search && search.trim()) {
-    const regex = new RegExp(search.trim(), 'i');
+    const escaped = search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(escaped, 'i');
     filter.$or = [
       { foodName: regex },
       { description: regex },
@@ -278,6 +279,7 @@ const deleteDonation = asyncHandler(async (req, res) => {
     throw new AppError('Assigned or completed donations cannot be deleted', 400);
   }
 
+  await Delivery.deleteMany({ donation: donation._id, status: 'Cancelled' });
   await donation.deleteOne();
 
   res.status(200).json({

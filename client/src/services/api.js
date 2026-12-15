@@ -3,7 +3,8 @@ import { API_BASE_URL } from '../utils/constants';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 15000
+  // 60s timeout accommodates Render free-tier cold starts on first wake-up
+  timeout: 60000
 });
 
 api.interceptors.request.use(
@@ -24,6 +25,7 @@ api.interceptors.response.use(
       const currentPath = window.location.pathname;
       if (currentPath !== '/login' && currentPath !== '/register') {
         localStorage.removeItem('foodbridge_token');
+        window.dispatchEvent(new Event('foodbridge:unauthorized'));
       }
     }
     return Promise.reject(error);

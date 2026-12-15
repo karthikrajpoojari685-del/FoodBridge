@@ -30,6 +30,12 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     refreshUser();
+    const handleUnauthorized = () => {
+      setToken(null);
+      setUser(null);
+    };
+    window.addEventListener('foodbridge:unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('foodbridge:unauthorized', handleUnauthorized);
   }, [refreshUser]);
 
   const login = async (email, password) => {

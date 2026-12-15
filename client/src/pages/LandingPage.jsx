@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   ArrowRight,
   Building2,
@@ -54,6 +54,7 @@ const HOW_IT_WORKS_STEPS = [
 
 const LandingPage = () => {
   const { user, isAuthenticated } = useAuth();
+  const { hash } = useLocation();
   const [stats, setStats] = useState(null);
   const [donations, setDonations] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -84,6 +85,15 @@ const LandingPage = () => {
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (!hash) return;
+    const id = hash.replace('#', '');
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [hash]);
 
   const filteredDonations =
     selectedCategory === 'All'
@@ -187,6 +197,10 @@ const LandingPage = () => {
                       {stats.activeVolunteers}
                     </p>
                   </div>
+                </div>
+              ) : error ? (
+                <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-xs text-red-700 text-center">
+                  Live metrics are temporarily unavailable.
                 </div>
               ) : (
                 <LoadingSpinner label="Loading live metrics..." />

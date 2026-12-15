@@ -42,18 +42,18 @@ const Navbar = () => {
           <NavLink to="/" className={navLinkClass}>
             Home
           </NavLink>
-          <a
-            href="/#donations"
+          <Link
+            to="/#donations"
             className="text-sm font-medium text-slate-700 hover:text-forest-600 transition-colors"
           >
             Available Food
-          </a>
-          <a
-            href="/#how-it-works"
+          </Link>
+          <Link
+            to="/#how-it-works"
             className="text-sm font-medium text-slate-700 hover:text-forest-600 transition-colors"
           >
             How It Works
-          </a>
+          </Link>
           <NavLink to="/foundation" className={navLinkClass}>
             <span className="inline-flex items-center gap-1.5">
               <HeartHandshake className="w-4 h-4 text-accent-600" />
@@ -125,13 +125,13 @@ const Navbar = () => {
           >
             Home
           </Link>
-          <a
-            href="/#donations"
+          <Link
+            to="/#donations"
             onClick={() => setMobileOpen(false)}
             className="block py-2 text-sm font-medium text-slate-700"
           >
             Available Food
-          </a>
+          </Link>
           <Link
             to="/foundation"
             onClick={() => setMobileOpen(false)}

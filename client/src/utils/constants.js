@@ -14,7 +14,22 @@ export const FOUNDATION_PURPOSES = [
   'Platform Operations & Logistics'
 ];
 
-const normalizeBaseUrl = (url) => (url ? url.replace(/\/+$/, '') : '/api');
+const normalizeBaseUrl = (url) => {
+  if (!url) return '/api';
+  const trimmed = url.trim().replace(/\/+$/, '');
+  if (!trimmed) return '/api';
+  if (/^https?:\/\//i.test(trimmed)) {
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.pathname === '/' || parsed.pathname === '') {
+        return `${parsed.origin}/api`;
+      }
+    } catch {
+      return trimmed;
+    }
+  }
+  return trimmed;
+};
 
 export const API_BASE_URL = normalizeBaseUrl(import.meta.env.VITE_API_URL);
 

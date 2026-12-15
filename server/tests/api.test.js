@@ -365,4 +365,17 @@ describe('FoodBridge API Integration Tests', () => {
     assert.equal(dashRes.body.stats.totalVolunteerCompensation, 180);
     assert.equal(dashRes.body.stats.totalFoundationContributions, 2500);
   });
+
+  it('13. Safely handles regex special characters in search and malformed JSON bodies', async () => {
+    const searchRes = await request(app).get('/api/donations?search=(veg)+[special]*?');
+    assert.equal(searchRes.status, 200);
+    assert.equal(searchRes.body.success, true);
+
+    const badJsonRes = await request(app)
+      .post('/api/auth/login')
+      .set('Content-Type', 'application/json')
+      .send('{"email": "broken');
+    assert.equal(badJsonRes.status, 400);
+    assert.equal(badJsonRes.body.success, false);
+  });
 });

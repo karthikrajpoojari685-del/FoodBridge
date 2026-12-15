@@ -235,17 +235,23 @@ const AdminDashboard = () => {
             <h3 className="font-bold text-forest-800 mb-1">Donations & Meals by Category</h3>
             <p className="text-xs text-slate-500 mb-4">Live aggregation from MongoDB</p>
             <div className="h-72">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={charts.donationsByCategory}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                  <XAxis dataKey="category" tick={{ fontSize: 11 }} />
-                  <YAxis tick={{ fontSize: 11 }} />
-                  <Tooltip />
-                  <Legend />
-                  <Bar dataKey="donations" name="Donations" fill="#1B4332" radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="meals" name="Meals" fill="#EA580C" radius={[6, 6, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
+              {charts.donationsByCategory.length === 0 ? (
+                <div className="h-full flex items-center justify-center text-sm text-slate-400">
+                  No donation records yet
+                </div>
+              ) : (
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={charts.donationsByCategory}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                    <XAxis dataKey="category" tick={{ fontSize: 11 }} />
+                    <YAxis tick={{ fontSize: 11 }} />
+                    <Tooltip />
+                    <Legend />
+                    <Bar dataKey="donations" name="Donations" fill="#1B4332" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="meals" name="Meals" fill="#EA580C" radius={[6, 6, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              )}
             </div>
           </div>
 
@@ -322,7 +328,14 @@ const AdminDashboard = () => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {filteredUsers.map((u) => (
+                  {filteredUsers.length === 0 ? (
+                    <tr>
+                      <td colSpan={5} className="px-5 py-8 text-center text-sm text-slate-500">
+                        No users match this role filter.
+                      </td>
+                    </tr>
+                  ) : (
+                    filteredUsers.map((u) => (
                     <tr key={u._id} className="hover:bg-forest-50/40">
                       <td className="px-5 py-4">
                         <p className="font-bold text-forest-800">
@@ -367,7 +380,8 @@ const AdminDashboard = () => {
                         )}
                       </td>
                     </tr>
-                  ))}
+                    ))
+                  )}
                 </tbody>
               </table>
             </div>
@@ -432,7 +446,7 @@ const AdminDashboard = () => {
                 {deliveries.map((del) => (
                   <tr key={del._id}>
                     <td className="px-5 py-4 font-semibold text-forest-800">
-                      {del.donation?.foodName}
+                      {del.donation?.foodName || 'Removed Donation'}
                     </td>
                     <td className="px-5 py-4 text-xs text-slate-600">{del.volunteer?.name}</td>
                     <td className="px-5 py-4 text-xs text-slate-600">
